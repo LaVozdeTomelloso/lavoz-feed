@@ -1,3 +1,4 @@
+
 const axios = require("axios");
 const cheerio = require("cheerio");
 const xml2js = require("xml2js");
@@ -191,7 +192,9 @@ const words = parsed.wordCount;
 
     image: parsed.image,
 
-    body: limitBody(parsed.body),
+    body: title.toLowerCase().startsWith("efemérides")
+      ? parsed.body
+      : limitBody(parsed.body),
 
     wordCount: words,
 
